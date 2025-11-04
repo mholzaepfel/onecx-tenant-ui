@@ -26,7 +26,8 @@
     "apigen-cleanup": "rm -rf $npm_package_config_openapiOutput",
     "apigen-format": "npx prettier $npm_package_config_openapiYaml --write && npx prettier $npm_package_config_openapiOutput/**/* --write",
     "apigen-generate": "openapi-generator-cli generate -i $npm_package_config_openapiYaml -g typescript-angular -c apigen.yaml -o $npm_package_config_openapiOutput --type-mappings=AnyType=object,set=Array",
-    "apigen": "npm run apigen-cleanup && npm run apigen-generate && npm run apigen-format"
+    "apigen": "npm run apigen-cleanup && npm run apigen-generate && npm run apigen-format",
+    "cypress:dev": "CYPRESS_ENV=dev cypress run --headless --browser chrome --spec cypress/e2e/simple-header-test.cy.ts"
   },
   "husky": {
     "hooks": {
@@ -39,7 +40,7 @@
   "dependencies": {
     "@angular-architects/module-federation": "18.0.6",
     "@angular/animations": "^18.2.12",
-    "@angular/cdk": "^18.2.12",
+    "@angular/cdk": "^18.2.14",
     "@angular/common": "^18.2.12",
     "@angular/compiler": "^18.2.12",
     "@angular/core": "^18.2.12",
@@ -95,6 +96,7 @@
     "@angular/language-service": "^18.2.12",
     "@commitlint/cli": "^19.6.1",
     "@commitlint/config-conventional": "^19.5.0",
+    "@jscutlery/cypress-harness": "^0.8.5",
     "@nx/angular": "19.8.2",
     "@nx/eslint": "19.8.2",
     "@nx/eslint-plugin": "19.8.2",
@@ -108,6 +110,8 @@
     "@types/node": "22.14.0",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
+    "cypress": "^13.17.0",
+    "cypress-pipe": "^2.0.1",
     "eslint": "^8.57.1",
     "eslint-config-prettier": "9.1.0",
     "eslint-plugin-deprecation": "^3.0.0",
