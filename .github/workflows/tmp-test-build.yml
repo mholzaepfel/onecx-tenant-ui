@@ -11,8 +11,8 @@ jobs:
     uses: onecx/ci-common/.github/workflows/docker-build.yml@v1
     secrets: inherit
     with:
-      tags: '{{ .Version }}-e2e,{{ .Branch }}-e2e'
+      tags: "{{ .Version }}-e2e,{{ .Branch }}-e2e"
       push: true
-      samoDockerFile: integration-tests/e2e-tests/playwright/workspace.Dockerfile
+      samoDockerFile: integration-tests/e2e-tests/playwright/tenant.Dockerfile
       samoDockerContext: integration-tests/e2e-tests/playwright
-      artifact: ''
+      artifact: ""
